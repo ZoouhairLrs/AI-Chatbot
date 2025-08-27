@@ -144,9 +144,44 @@ export default function App() {
             </header>
 
             <main className="flex-1 overflow-y-auto p-6">
-              {messages.map((m) => (
-                <ChatBubble key={m.id} role={m.role}>{m.text}</ChatBubble>
-              ))}
+
+              {/* Loading animation for first answer */}
+              {loading && current === 0 && (
+                <div className="flex w-full my-2 justify-center items-center">
+                  <div className="mx-auto w-full max-w-2xl px-5 py-3 rounded-2xl text-sm text-center shadow bg-blue-900/40 text-blue-200 border border-blue-800 flex flex-col items-center">
+                    <div className="mb-2 animate-spin h-8 w-8 border-4 border-blue-400 border-t-transparent rounded-full"></div>
+                    <span>Evaluating your answer...</span>
+                  </div>
+                </div>
+              )}
+
+
+              {messages.map((m, idx) => {
+                // Extract score if feedback
+                let score = undefined
+                if (m.role === 'feedback') {
+                  const match = m.text.match(/Score: (\d+)\/5/)
+                  if (match) score = Number(match[1])
+                }
+                return <ChatBubble key={m.id} role={m.role} score={score}>{m.text}</ChatBubble>
+              })}
+
+              {/* Typing indicator for bot */}
+              {loading && !finished && (
+                <div className="flex w-full my-2 items-end justify-start">
+                  <div className="flex-shrink-0 mr-2">
+                    <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-lg">
+                      <span className="text-white text-lg font-bold">🤖</span>
+                    </div>
+                  </div>
+                  <div className="mx-0 w-full max-w-2xl px-5 py-3 rounded-2xl text-sm text-left shadow-lg bg-blue-900/60 text-neutral-100 border border-blue-800 backdrop-blur-md animate-pulse flex items-center gap-2">
+                    <span className="inline-block w-2 h-2 bg-neutral-300 rounded-full animate-bounce"></span>
+                    <span className="inline-block w-2 h-2 bg-neutral-300 rounded-full animate-bounce delay-100"></span>
+                    <span className="inline-block w-2 h-2 bg-neutral-300 rounded-full animate-bounce delay-200"></span>
+                    <span className="ml-2">Bot is typing...</span>
+                  </div>
+                </div>
+              )}
 
               {finished && (
                 <div className="mt-6 w-full max-w-2xl mx-auto rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-center">
@@ -159,10 +194,10 @@ export default function App() {
             </main>
 
             {!finished && (
-              <form onSubmit={handleSend} className="p-4 border-t border-neutral-800 flex gap-2">
+              <form onSubmit={handleSend} className="p-4 border-t border-neutral-800 flex gap-2 items-center bg-gradient-to-r from-neutral-900/80 to-blue-900/60">
                 <input
                   type="text"
-                  className="flex-1 rounded-xl border border-neutral-700 bg-neutral-800 text-neutral-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-400 placeholder-neutral-500"
+                  className="flex-1 rounded-xl border border-neutral-700 bg-neutral-800/80 text-neutral-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-neutral-500 shadow-lg"
                   placeholder={current < QUESTIONS.length ? 'Type your answer...' : 'All questions completed'}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -171,8 +206,11 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={current >= QUESTIONS.length || loading}
-                  className="bg-neutral-200 text-neutral-900 px-4 py-2 rounded-xl disabled:opacity-50"
+                  className="bg-gradient-to-br from-blue-400 to-blue-700 text-white px-5 py-2 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 flex items-center gap-2"
                 >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 mr-1">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
                   {loading ? 'Sending...' : current < QUESTIONS.length - 1 ? 'Send' : 'Finish'}
                 </button>
               </form>

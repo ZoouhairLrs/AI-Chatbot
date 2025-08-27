@@ -66,3 +66,7 @@ Design rationale
   - `src/App.jsx`: chat flow and UI
   - `src/components/ChatBubble.jsx`: bubble component
   - `src/services/api.js`: API helper
+
+## Screenshots
+
+![Chatbot Screenshot](images/Screenshot%202025-08-27%20105341.png)

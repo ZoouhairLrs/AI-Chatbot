@@ -22,8 +22,6 @@ Thumbs.db
 *.swp
 *.swo
 
-# Images (optional, if you don't want to push screenshots)
-images/*.png
 
 # Others
 *.bak

@@ -1,0 +1,30 @@
+# Node/Vite/React
+node_modules/
+dist/
+.env
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.env.local
+
+# VSCode
+.vscode/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Images (optional, if you don't want to push screenshots)
+images/*.png
+
+# Others
+*.bak
+*.tmp

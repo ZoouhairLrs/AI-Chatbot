@@ -70,3 +70,6 @@ Design rationale
 ## Screenshots
 
 ![Chatbot Screenshot](images/Screenshot%202025-08-27%20105341.png)
+![Chatbot Screenshot](images/Screenshot%202025-08-27%20105417.png)
+![Chatbot Screenshot](images/Screenshot%202025-08-27%20105440.png)
+![Chatbot Screenshot](images/Screenshot%202025-08-27%20105501.png)
